@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extracted Skills</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 class="page-title">Extracted Skills</h2>
+
+<div class="form-card">
+    <p class="sub-text">
+        Skills extracted from your resume
+    </p>
+
+    <p id="resumeMsg" style="color:red; display:none;">
+        Please upload your resume after applying to start the skill assessment.
+    </p>
+
+    <ul id="skillsList"></ul>
+
+    <button class="btn-primary" onclick="goToMCQ()">
+        Start Skill Assessment
+    </button>
+</div>
+
+<script>
+/* =========================================================
+   RULE: SECOND RESUME UPLOAD REQUIRED
+========================================================= */
+
+const applyResumeUploaded = localStorage.getItem("applyResumeUploaded");
+
+if (!applyResumeUploaded) {
+    document.getElementById("resumeMsg").style.display = "block";
+    document.getElementById("skillsList").style.display = "none";
+}
+
+/* =========================================================
+   EXISTING SKILL DISPLAY
+========================================================= */
+
+const skills = ["Python", "C", "SQL", "AI", "ML"];
+let selectedSkill = null;
+
+const list = document.getElementById("skillsList");
+
+skills.forEach(skill => {
+    const li = document.createElement("li");
+    li.innerText = skill;
+    li.classList.add("skill-item");
+
+    li.onclick = () => {
+        document
+          .querySelectorAll(".skill-item")
+          .forEach(item => item.classList.remove("selected"));
+
+        li.classList.add("selected");
+        selectedSkill = skill;
+    };
+
+    list.appendChild(li);
+});
+
+function goToMCQ() {
+
+    if (!applyResumeUploaded) {
+        alert("Please upload your resume after applying to continue.");
+        return;
+    }
+
+    if (!selectedSkill) {
+        alert("Please select one skill to start assessment");
+        return;
+    }
+
+    localStorage.setItem("selectedSkill", selectedSkill);
+    window.location.href = "mcq.html";
+}
+</script>
+
+</body>
+</html>

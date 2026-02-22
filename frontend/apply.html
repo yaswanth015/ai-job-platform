@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply for Job</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 class="page-title">Apply for Job</h2>
+
+<div class="form-card">
+    <p class="sub-text">
+        Please upload your resume again to proceed with skill assessment
+    </p>
+
+    <input type="file" id="applyResumeUpload" accept=".pdf,.doc,.docx">
+
+    <button class="btn-primary" onclick="submitApplication()">
+        Submit Application
+    </button>
+
+    <p id="applyMsg" style="margin-top:15px;"></p>
+</div>
+
+<script>
+function submitApplication() {
+    const resumeInput = document.getElementById("applyResumeUpload");
+    const msg = document.getElementById("applyMsg");
+
+    // ❌ Resume not uploaded
+    if (!resumeInput.files.length) {
+        msg.style.color = "red";
+        msg.innerText = "Please upload your resume to continue.";
+        return;
+    }
+
+    // ✅ Resume uploaded again
+    localStorage.setItem("applyResumeUploaded", "true");
+
+    msg.style.color = "green";
+    msg.innerText = "Resume uploaded successfully. Redirecting to skills...";
+
+    setTimeout(() => {
+        window.location.href = "skills.html";
+    }, 1200);
+}
+</script>
+
+</body>
+</html>

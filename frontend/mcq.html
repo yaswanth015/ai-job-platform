@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MCQ Skill Assessment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="mcq-container">
+  <h2>Skill Assessment Test</h2>
+
+  <div id="timer">Time Left: 10:00</div>
+
+  <div class="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <div id="question"></div>
+  <div id="options"></div>
+
+  <!-- 🔵 Navigation Buttons -->
+  <div id="navigation">
+    <button id="prevBtn" onclick="prevQuestion()" disabled>
+      Previous
+    </button>
+
+    <button id="nextBtn" onclick="nextQuestion()">
+      Next
+    </button>
+  </div>
+</div>
+
+<script src="mcq_questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
